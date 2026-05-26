@@ -1,58 +1,58 @@
-import {useState, useCallback} from 'react';
-import {ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges, addEdge, MiniMap} from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
+import React from "react";
+import { ReactFlow, Background } from "@xyflow/react";
+import { shallow } from "zustand/shallow";
+
+import { useStore } from "./store";
+
+const selector = (store) => ({
+  nodes: store.nodes,
+  edges: store.edges,
+  onNodesChange: store.onNodesChange,
+  onEdgesChange: store.onEdgesChange,
+  addEdge: store.addEdge,
+});
+
+// const context = new AudioContext();
+// const osc = context.createOscillator();
+// const amp = context.createGain();
+
+// osc.connect(amp);
+// amp.connect(context.destination);
+
+// osc.start();
+
+// const updateValues =(e) => {
+//   const freq = (e.clientX / window.innerWidth) * 1000;
+//   const gain = e.clientY / window.innerHeight;
+
+//   osc.frequency.value = freq;
+//   amp.gain.value = gain;
+// }
+
+// const toggleAudio = () => {
+//   if (context.state === 'suspended'){
+//     context.resumt();
+//   }
+//   else{
+//     context.suspend();
+//   }
+// }
+
+// export default function App () {
+//   return <div style ={{width : '100vw', height : '100vh'}} onMouseMove = {updateValues} onClick = {toggleAudio}></div>
+// }
 
 export default function App() {
-
-  const initialNodes = [
-    {
-      id: 'n1',
-      position : {x: 0, y: 0},
-      data: {label: 'Node 1'},
-      type: 'nput',
-      draggable: true,
-    },
-    {
-      id: 'n2',
-      position : {x: 100, y: 100},
-      data: {label: 'Node 2'},
-      draggable: true,
-    }
-  ];
-  const initialEdges = [
-    {
-      id: 'n1-n2',
-      source: 'n1',
-      target: 'n2',
-      animated: false,
-        label: 'connects with',
-        type : 'smoothstep',
-    }
-  ]
-
-  const [nodes, setNodes] = useState(initialNodes);
-  const [edges, setEdges] = useState(initialEdges);
-
-  const onNodesChange = useCallback((changes) => {
-    setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot));
-  })
-
-  const onEdgeChange = useCallback ((changes) => {
-    setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot));
-  })
-
-  const onConnect = useCallback((params) => {
-    setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot));
-  })
-
+  const store = useStore(selector, shallow);
   return (
-    <div className = 'w-screen h-screen'>
-      <ReactFlow nodes = {nodes} edges = {edges} fitView onNodesChange={onNodesChange} onEdgesChange={onEdgeChange} onConnect={onConnect}>
-        <MiniMap  nodeStrokeWidth={3} nodeColor={"#000"} maskColor={"rgba(240, 240, 240, 0.6)"} pannable={false}  />
-        <Background />
-        <Controls />
-      </ReactFlow>
-    </div>
-  )
+    <ReactFlow
+      nodes={store.nodes}
+      edges={store.edges}
+      onNodesChange={store.onNodesChange}
+      onEdgesChange={store.onEdgesChange}
+      onConnect={store.addEdge}
+    >
+      <Background />
+    </ReactFlow>
+  );
 }
-
