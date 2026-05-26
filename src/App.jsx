@@ -1,5 +1,5 @@
 import {useState, useCallback} from 'react';
-import {ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges, addEdge} from '@xyflow/react';
+import {ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges, addEdge, MiniMap} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
 export default function App() {
@@ -48,9 +48,11 @@ export default function App() {
   return (
     <div className = 'w-screen h-screen'>
       <ReactFlow nodes = {nodes} edges = {edges} fitView onNodesChange={onNodesChange} onEdgesChange={onEdgeChange} onConnect={onConnect}>
+        <MiniMap  nodeStrokeWidth={3} nodeColor={"#000"} maskColor={"rgba(240, 240, 240, 0.6)"} pannable={false}  />
         <Background />
         <Controls />
       </ReactFlow>
     </div>
   )
 }
+
