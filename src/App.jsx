@@ -1,5 +1,5 @@
-import {React, useState, useCallback} from 'react';
-import {ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges} from '@xyflow/react';
+import {useState, useCallback} from 'react';
+import {ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges, addEdge} from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
 export default function App() {
@@ -9,7 +9,7 @@ export default function App() {
       id: 'n1',
       position : {x: 0, y: 0},
       data: {label: 'Node 1'},
-      type: 'input',
+      type: 'nput',
       draggable: true,
     },
     {
@@ -41,9 +41,13 @@ export default function App() {
     setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot));
   })
 
+  const onConnect = useCallback((params) => {
+    setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot));
+  })
+
   return (
     <div className = 'w-screen h-screen'>
-      <ReactFlow nodes = {nodes} edges = {edges} fitView onNodesChange={onNodesChange} onEdgesChange={onEdgeChange}>
+      <ReactFlow nodes = {nodes} edges = {edges} fitView onNodesChange={onNodesChange} onEdgesChange={onEdgeChange} onConnect={onConnect}>
         <Background />
         <Controls />
       </ReactFlow>
